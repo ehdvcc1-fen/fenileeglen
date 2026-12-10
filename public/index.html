@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d24"><meta name="description" content="FenİleEğlen - etkileşimli Fen Bilimleri oyun ve görsel laboratuvarı">
+<title>FenİleEğlen | Bilim birlikte daha eğlenceli</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header class="top"><a class="brand" href="#"><span class="logo">⚛</span><span>Fen<span>İleEğlen</span><small>GÖRSEL FEN LABORATUVARI</small></span></a>
+<nav><button class="btn ghost" id="homeBtn">Giriş Ekranı</button><span class="live"><i></i><b id="connection">Bağlantı bekleniyor</b></span><span class="metric">⭐ <b id="score">0</b></span><button class="btn ghost" id="soundBtn">🔊 Ses Açık</button></nav></header>
+<main>
+<section id="landing" class="landing">
+ <div class="hero"><div class="orbital"><span>🦉</span><i></i></div><p class="eyebrow">MERAK ET · DENE · KEŞFET</p><h1>Bilim, <em>oynayarak</em> keşfedilir.</h1><p class="lead">Dilara ile laboratuvara adım at. Sınıfına katıl, deney yap, bilgini oyuna dönüştür.</p></div>
+ <div class="entry-grid">
+  <article class="glass"><span class="icon">📺</span><h2>Öğretmen / Akıllı Tahta</h2><p>Öğretmen hesabınla giriş yap, sınıf oluştur ve öğrencileri canlı takip et.</p><form id="loginForm"><label>Kullanıcı adı<input name="username" autocomplete="username" required maxlength="40"></label><label>Şifre<input name="password" type="password" autocomplete="current-password" required></label><button class="btn primary wide">Öğretmen girişi</button></form><p class="hint">Öğretmen hesabı sunucu yöneticisi tarafından oluşturulur.</p></article>
+  <article class="glass"><span class="icon">🎒</span><h2>Öğrenci / Sınıfa Katıl</h2><p>Öğretmeninin paylaştığı 6 haneli kodu ve sınıfta kullanacağın takma adı gir.</p><form id="joinForm"><label>Sınıf kodu<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Örn. 482193" required></label><label>Takma ad<input name="nickname" maxlength="20" minlength="2" placeholder="Örn. BilimKaşifi" required></label><button class="btn primary wide">Sınıfa katıl</button></form><p class="hint">Güvenlik için soyadı, telefon veya e-posta girme.</p></article>
+ </div><p class="notice" id="entryNotice" role="status"></p>
+</section>
+<section id="teacherPanel" class="hidden">
+ <div class="section-head"><div><p class="eyebrow">ÖĞRETMEN KONTROL MERKEZİ</p><h1>Merhaba, öğretmenim.</h1><p class="muted">Sınıfını oluştur, tahtaya kodu yansıt ve katılımı canlı izle.</p></div><button class="btn ghost" id="logoutBtn">Oturumu kapat</button></div>
+ <div class="create-row glass"><div><h2>Yeni sınıf oluştur</h2><p class="muted">Her sınıf için ayrı ve yenilenebilir bir katılım kodu üretilir.</p></div><form id="createClassForm"><input name="title" maxlength="40" placeholder="Örn. 7-A Fen Bilimleri" required><button class="btn primary">+ Sınıf oluştur</button></form></div>
+ <div id="classList" class="class-list"></div>
+</section>
+<section id="studentPanel" class="hidden">
+ <div class="section-head"><div><p class="eyebrow">SINIF LABORATUVARI</p><h1 id="studentWelcome">Laboratuvara hoş geldin!</h1><p class="muted" id="studentClass"></p></div><button class="btn ghost" id="leaveBtn">Sınıftan ayrıl</button></div>
+ <div class="student-banner glass"><div><span class="eyebrow">CANLI SINIF</span><h2>Birlikte keşfediyoruz.</h2><p class="muted">Öğretmenin başlattığı etkinlik burada görünür.</p></div><div class="big-score">⭐ <b id="studentScore">0</b><small>Toplam puan</small></div></div>
+ <div id="studentGameNotice" class="notice"></div><section class="glass task-section"><div class="section-head"><div><p class="eyebrow">SINIF PANOSU</p><h2>📚 Ödevler, alıştırmalar ve duyurular</h2></div><button class="btn ghost" id="refreshTasks">Yenile</button></div><div id="studentTasks" class="task-list"></div></section><div class="section-head"><h2>Fen laboratuvarı oyunları</h2></div><div id="studentGames" class="game-grid"></div>
+</section>
+<section id="gamePanel" class="hidden">
+ <div class="section-head"><div><p class="eyebrow">ETKİLEŞİMLİ ETKİNLİK</p><h1 id="gameTitle">Laboratuvar</h1></div><button class="btn ghost" id="backGames">← Oyunlara dön</button></div><div id="gameMount"></div>
+</section>
+</main>
+<dialog id="assignmentDialog" class="wide-dialog"><button class="close" aria-label="Kapat" onclick="this.closest('dialog').close()">×</button><div id="assignmentDialogContent"></div></dialog>
+<dialog id="reviewDialog" class="wide-dialog"><button class="close" aria-label="Kapat" onclick="this.closest('dialog').close()">×</button><div id="reviewDialogContent"></div></dialog>
+<footer>FenİleEğlen <span>•</span> Hazırlayan: Efehan Deveci <span>•</span> Bilim birlikte daha eğlenceli.</footer>
+<button class="report" id="reportBtn">⚑ Hata Bildir</button>
+<dialog id="reportDialog"><form method="dialog" id="reportForm"><button class="close" aria-label="Kapat">×</button><p class="eyebrow">GERİ BİLDİRİM</p><h2>Bir sorun mu fark ettin?</h2><label>Hata açıklaması<textarea required maxlength="1000" placeholder="Hangi sayfada ne olduğunu anlat..."></textarea></label><p class="muted">Bu sürümde rapor gönderimi sunucuya bağlı değildir. Lütfen öğretmenine veya site yöneticisine ilet.</p><button class="btn primary">Tamam</button></form></dialog>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js" defer></script>
+</body></html>
